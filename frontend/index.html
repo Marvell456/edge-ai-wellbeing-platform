@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lift Others Up</title>
+    <!-- Google Fonts for Friendly UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation / Header -->
+    <header class="glass-header">
+        <div class="logo">Lift Others Up 🎈</div>
+        <nav>
+            <button onclick="scrollToSection('encouragement')">Daily Boost</button>
+            <button onclick="scrollToSection('journal')">Mood</button>
+            <button onclick="scrollToSection('advice')">Advice</button>
+            <button onclick="scrollToSection('compliments')">Compliments</button>
+            <button onclick="scrollToSection('roblox')" class="btn-roblox">Game</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Welcome Section -->
+        <section id="welcome" class="hero-section">
+            <div class="bubble-large fade-in">
+                <h1>Welcome to a Safe Space</h1>
+                <p>An anonymous place to share, support, and grow.</p>
+                <div class="tags">
+                    <span class="tag">#NoJudgement</span>
+                    <span class="tag">#Anonymous</span>
+                    <span class="tag">#KindnessOnly</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Encouragement -->
+        <section id="encouragement" class="section-container">
+            <h2>Daily Encouragement</h2>
+            <div class="card-center">
+                <div id="encouragement-display" class="quote-box hidden">
+                    "You are enough just as you are."
+                </div>
+                <button id="get-encouragement-btn" class="btn-primary">Get a Boost ✨</button>
+            </div>
+        </section>
+
+        <!-- Mood Check In & Journal -->
+        <section id="journal" class="section-container">
+            <h2>Mood Check-In</h2>
+            <div class="mood-selector">
+                <button class="mood-btn" data-mood="happy">😊</button>
+                <button class="mood-btn" data-mood="calm">😌</button>
+                <button class="mood-btn" data-mood="neutral">😐</button>
+                <button class="mood-btn" data-mood="sad">😔</button>
+                <button class="mood-btn" data-mood="anxious">😰</button>
+            </div>
+            <div class="journal-area">
+                <textarea id="private-journal"
+                    placeholder="Write your thoughts here... (Private & Local Only)"></textarea>
+                <p class="small-note">🔒 This stays in your browser. We don't see it.</p>
+            </div>
+        </section>
+
+        <!-- Advice Box -->
+        <section id="advice" class="section-container">
+            <h2>Anonymous Advice Box</h2>
+            <p class="subtitle">Share a worry, get support. All posts are moderated.</p>
+
+            <div class="input-group">
+                <textarea id="advice-input" placeholder="What's weighing on your mind?"></textarea>
+                <button id="post-advice-btn" class="btn-secondary">Post Anonymously</button>
+            </div>
+
+            <div id="advice-feed" class="feed-container">
+                <!-- Advice Cards Injected Here -->
+                <div class="loading-spinner">Loading supportive thoughts...</div>
+            </div>
+        </section>
+
+        <!-- Compliment Board -->
+        <section id="compliments" class="section-container">
+            <h2>Compliment Board</h2>
+            <p class="subtitle">Spread some kindness.</p>
+
+            <div class="input-group horizontal">
+                <input type="text" id="compliment-input" placeholder="Write a nice thing...">
+                <button id="post-compliment-btn" class="btn-primary">Send 💖</button>
+            </div>
+
+            <div id="compliment-feed" class="scrolling-feed">
+                <!-- Compliments Injected Here -->
+            </div>
+        </section>
+
+        <!-- Social Skills -->
+        <section id="skills" class="section-container">
+            <h2>Mini-Lessons</h2>
+            <div class="cards-grid">
+                <div class="skill-card">
+                    <h3>🗣️ Giving Compliments</h3>
+                    <p>Focus on effort, not just looks. "I love how hard you worked on that!"</p>
+                </div>
+                <div class="skill-card">
+                    <h3>👂 Active Listening</h3>
+                    <p>Listen to understand, not just to reply. Validate feelings first.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>🤝 Supporting Others</h3>
+                    <p>Sometimes a simple "I'm here for you" is better than advice.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roblox Portal -->
+        <section id="roblox" class="roblox-section">
+            <div class="roblox-card">
+                <h2>Play the "Lift Others Up" Game</h2>
+                <p>Join our peaceful Roblox world to hang out and practice kindness in 3D.</p>
+                <a href="https://www.roblox.com/" target="_blank" class="btn-roblox-large">Enter World 🎮</a>
+                <p class="tiny-note">Link opens in a new tab. No account linking required.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created for Students. Built with Kindness.</p>
+    </footer>
+
+    <!-- Main Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
