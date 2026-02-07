@@ -1,85 +1,129 @@
-# Lift Others Up - Setup & Run Guide
+# Lift Others Up — Student Wellbeing Platform
 
-**Lift Others Up** is an anonymous, supportive platform for students. It uses a Python-controlled AI backend (Ollama) to moderate content safely before it is saved to a Supabase database.
+**Lift Others Up** is a student-built web project where I explored how a **free, locally running AI model** can be used to moderate user messages in a real website.
 
-## System Requirements
-- [Python 3.9+](https://www.python.org/downloads/)
-- [Ollama](https://ollama.com/) (running locally)
-- [Supabase Account](https://supabase.com/)
+I started this project with a technical question:
 
----
+> Can I use a completely free, offline AI model to help keep an online space safe — without paid APIs or sending user messages to external services?
 
-## 1. Initial Setup
-
-### Database (Supabase)
-1.  **Create a Project** at [supabase.com](https://supabase.com).
-2.  **Run SQL Schema**:
-    - Go to the **SQL Editor** in your dashboard.
-    - Copy the contents of `backend/schema.sql` and run it.
-3.  **Get Credentials**:
-    - Go to **Project Settings > API**.
-    - Copy `Project URL`, `anon / public` key, and `service_role` key.
-
-### Configuration
-1.  **Backend**: Open `backend/.env`.
-    - Set `SUPABASE_URL` to your Project URL.
-    - Set `SUPABASE_SERVICE_ROLE_KEY` to your **Service Role Key** (starts with `ey...`).
-2.  **Frontend**: Open `frontend/.env`.
-    - Set `VITE_SUPABASE_URL` to your Project URL.
-    - Set `VITE_SUPABASE_ANON_KEY` to your **Anon Key** (starts with `ey...`).
-    - Set `VITE_BACKEND_URL` to your backend URL (usually `http://localhost:8000`).
-
-### AI Model (Ollama)
-Open a terminal and run:
-```powershell
-# Pull the required model
-ollama pull llama3.2
-
-# Start the Ollama server (Keep this window open or run as service)
-ollama serve
-```
+This project is my attempt to answer that question through a working system.
 
 ---
 
-## 2. Running the System
+## What This Project Is About
 
-You need three logical components running simultaneously.
+This is **not** meant to be a polished commercial product.
 
-### Step A: Start Ollama
-Ensure Ollama is running. You can verify this by checking if `http://localhost:11434` is accessible.
+Instead, this project focuses on:
+- experimenting with **local (edge) AI**
+- building a real frontend–backend system
+- thinking about **privacy and ethics while designing**, not after
+- understanding how technical limits affect user experience
 
-### Step B: Backend API
-Handles moderation and database storage.
-
-```powershell
-# Install required libraries
-pip install fastapi uvicorn supabase requests python-dotenv pydantic
-
-# Start the backend server
-python backend/main.py
-```
-*Wait for:* `INFO: Uvicorn running on http://0.0.0.0:8000`
-
-### Step C: Frontend Website
-Runs the visual interface with Vite.
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-Then open the localhost URL shown in the terminal (usually **http://localhost:5173**).
+I chose a student wellbeing theme because it is a situation where moderation and privacy actually matter.
 
 ---
 
-## 3. Core Features
-- **Daily Boost**: Generates random supportive quotes with smooth animations.
-- **Mood Journal**: Private text area that saves locally to your browser.
-- **Anonymous Advice**: Moderated by AI. Only "SAFE" content is approved and stored.
-- **Compliment Board**: A scrolling feed of kindness from students.
+## How the System Works
 
-## Troubleshooting
-- **Ollama Connection**: If the backend says "Connection Refused", make sure `ollama serve` is running.
-- **Supabase Errors**: Ensure you used the `service_role` key in `backend/.env`—the `anon` key is only for the frontend.
-- **CORS Issues**: The backend is configured to allow all origins by default for local development.
+### Moderated Anonymous Posting
 
+1. A user writes a message in the *Support* or *Kindness* section.
+2. The website sends the message to a Python backend.
+3. The backend sends the text to a **locally running Ollama model**.
+4. Ollama checks whether the message is safe or unsafe.
+5. Only messages marked **safe** are saved to **Supabase**.
+6. The website only displays approved messages to everyone.
+
+This makes Ollama part of the **core system**, not just an extra feature.
+
+---
+
+## Key Ideas I Explored
+
+### Local AI Moderation
+- Uses **Ollama** running entirely on my own machine
+- No OpenAI, Gemini, or other paid APIs
+- User messages never leave the local system for moderation
+- Helped me understand the strengths and limits of edge AI
+
+### Frontend and Backend Design
+- Clear separation between:
+  - private reflections (stored only in the browser)
+  - public community posts (moderated and stored)
+- The UI reflects how the backend works instead of hiding it
+
+### Privacy and Ethics
+- Private reflection text is never sent to a server
+- Users can clearly tell what is public and what is private
+- No tracking, profiling, or analytics
+- AI is used only to filter content, not to judge or diagnose users
+
+### Intentional UX Choices
+- After submitting a message, buttons briefly disable
+- This creates a short pause to discourage spam or impulsive posting
+- UX decisions were treated as part of the system design
+
+---
+
+## Tech Stack
+
+- **Frontend:** HTML, CSS, Vanilla JavaScript (Inter font)
+- **Backend:** Python (FastAPI, Uvicorn)
+- **Database:** Supabase
+- **AI:** Ollama (local LLM)
+
+---
+
+## Why I Used Ollama
+
+I intentionally avoided paid AI APIs.
+
+Reasons:
+- I wanted the project to stay **free and accessible**
+- I wanted to avoid sending sensitive text to third-party services
+- I was curious whether a local model would be fast enough
+
+Using Ollama showed me that local AI can be:
+- fast enough for real-time use
+- easier to control
+- more privacy-friendly
+
+This choice directly shaped how the whole system was built.
+
+---
+
+## Limitations
+
+This project is experimental and has clear limits:
+- The backend must be running for moderation to work
+- Performance depends on the local machine
+- Not designed for large-scale deployment
+- AI moderation is not perfect
+
+These limitations helped me understand real engineering tradeoffs.
+
+---
+
+## What I Learned
+
+Through this project, I learned:
+- how local AI behaves in real user-facing applications
+- how backend constraints affect frontend design
+- how ethics and privacy can be treated as **engineering requirements**
+- how to design a complete system, not just individual features
+
+---
+
+## Status
+
+This project is complete for its learning goal, but could be extended with:
+- comparing different local models
+- improving moderation logic
+- scaling the backend setup
+
+---
+
+## Author
+
+Built independently as part of a high school design & technology project.

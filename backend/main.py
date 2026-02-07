@@ -18,7 +18,7 @@ SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "YOUR_SUPABASE_SERVICE_ROL
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2")
 
-app = FastAPI(title="Lift Others Up Backend")
+app = FastAPI(title="Lift Others Up — Student Wellbeing Platform Backend")
 
 # Enable CORS for frontend
 app.add_middleware(
@@ -96,7 +96,7 @@ def moderate_content(text: str) -> bool:
 # -------------------------------------------------------------------
 @app.get("/")
 def health_check():
-    return {"status": "running", "system": "Lift Others Up Backend"}
+    return {"status": "running", "system": "Lift Others Up — Student Wellbeing Platform Backend"}
 
 @app.post("/api/advice")
 def submit_advice(post: AdvicePost):

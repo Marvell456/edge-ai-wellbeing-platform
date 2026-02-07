@@ -8,20 +8,21 @@ const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const sbClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // Utility: Navigation
-function scrollToSection(id) {
-    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-}
+window.scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+};
 
 // -------------------------------------------------------------
 // DAILY ENCOURAGEMENT
 // -------------------------------------------------------------
 const messages = [
-    "You are capable of amazing things.",
-    "Your feelings are valid.",
-    "Breathe. You have got this.",
-    "One step at a time.",
-    "Kindness starts with being kind to yourself.",
-    "You light up the world just by being in it."
+    "You're not alone in how you feel.",
+    "It's okay to take things one step at a time.",
+    "Breathe. You have the strength to handle this moment.",
+    "Growth often happens in the quiet moments.",
+    "Be as patient with yourself as you would be with a friend.",
+    "Your worth is not defined by your productivity."
 ];
 
 const encouragementBtn = document.getElementById('get-encouragement-btn');
@@ -55,15 +56,8 @@ journalArea.addEventListener('input', (e) => {
     localStorage.setItem('my_journal_draft', e.target.value);
 });
 
-// Mood Tracking (Visual Only)
-document.querySelectorAll('.mood-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        // Reset scale
-        document.querySelectorAll('.mood-btn').forEach(b => b.style.transform = 'scale(1)');
-        // Animate selection
-        btn.style.transform = 'scale(1.2)';
-    });
-});
+// Mood Tracking (Visual Only) - Removed as per user request
+// Emojis were removed from reflection section.
 
 // -------------------------------------------------------------
 // ADVICE BOX (Read: Supabase, Write: Backend)
@@ -151,7 +145,7 @@ async function loadAdvice() {
                 
                 <div class="comment-input-area">
                     <input type="text" id="input-${post.id}" placeholder="Share kind advice..." />
-                    <button class="comment-submit-btn" onclick="window.submitComment(${post.id})">Post</button>
+                    <button class="comment-submit-btn" onclick="window.submitComment(${post.id})">Share</button>
                 </div>
                 <p class="tiny-note" style="margin-top: 5px;">Comments are anonymous and moderated.</p>
             </div>
@@ -169,14 +163,14 @@ window.toggleComments = (postId) => {
 window.submitComment = async (postId) => {
     const input = document.getElementById(`input-${postId}`);
     const content = input.value.trim();
-    if (!content) return alert("Please write some advice first.");
+    if (!content) return alert("Please share your kind thoughts first.");
 
     const btn = input.nextElementSibling; // The button
     const list = document.getElementById(`list-${postId}`);
 
     // UI Loading State
     const originalText = btn.textContent;
-    btn.textContent = "...";
+    btn.textContent = "Sending...";
     btn.disabled = true;
     input.disabled = true;
 
@@ -200,15 +194,22 @@ window.submitComment = async (postId) => {
         list.appendChild(newComment);
 
         input.value = "";
-        alert("Advice posted! Thank you for being kind.");
+        alert("Thank you for sharing your support!");
+
+        // Reflective Cooldown
+        btn.textContent = "Thank you 🌿";
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.disabled = false;
+            input.disabled = false;
+        }, 3000);
 
     } catch (error) {
-        alert("Could not post: " + error.message);
-        input.focus();
-    } finally {
+        alert("We couldn't share that right now: " + error.message);
         btn.textContent = originalText;
         btn.disabled = false;
         input.disabled = false;
+        input.focus();
     }
 };
 
@@ -216,11 +217,11 @@ window.submitComment = async (postId) => {
 document.getElementById('post-advice-btn').addEventListener('click', async () => {
     const input = document.getElementById('advice-input');
     const content = input.value.trim();
-    if (!content) return alert("Please write something first.");
+    if (!content) return alert("Please write what is on your mind.");
 
     const btn = document.getElementById('post-advice-btn');
     const originalText = btn.textContent;
-    btn.textContent = "Moderating...";
+    btn.textContent = "Reviewing...";
     btn.disabled = true;
 
     try {
@@ -235,12 +236,18 @@ document.getElementById('post-advice-btn').addEventListener('click', async () =>
             throw new Error(err.detail || "Submission failed");
         }
 
-        alert("Post submitted! It will appear once approved (usually instantly if safe).");
+        alert("Shared! It will appear soon after a quick safety check.");
         input.value = "";
         loadAdvice(); // Refresh feed
+
+        // Reflective Cooldown
+        btn.textContent = "Thank you 🌿";
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }, 3000);
     } catch (error) {
-        alert("Couldn't post: " + error.message + "\n(Did you use kind words?)");
-    } finally {
+        alert("We couldn't share that: " + error.message + "\n(Please ensure it honors our community safety guidelines)");
         btn.textContent = originalText;
         btn.disabled = false;
     }
@@ -301,12 +308,18 @@ document.getElementById('post-compliment-btn').addEventListener('click', async (
 
         if (!response.ok) throw new Error("Unsafe content detected");
 
-        alert("Compliment sent! 💖");
+        alert("Kindness sent! 💖");
         input.value = "";
         loadCompliments();
+
+        // Reflective Cooldown
+        btn.textContent = "Thank you 🌿";
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }, 3000);
     } catch (error) {
         alert("Please ensure your message is kind and safe.");
-    } finally {
         btn.textContent = originalText;
         btn.disabled = false;
     }
